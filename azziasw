@@ -1,0 +1,181 @@
+#Requires AutoHotkey v2.0
+#SingleInstance Force
+
+; Set default delay after each mouse click/keystroke
+SetMouseDelay(200)
+SetKeyDelay(200)
+
+; --- Inputs ---
+bkm := 0
+
+; Prompt user for username prefix
+inputEmail := InputBox("Enter any unique username:", "Username Input", "w300 h130")
+if (inputEmail.Result != "OK" || inputEmail.Value == "") {
+    MsgBox("Execution cancelled or empty username.", "Exit", 48)
+    ExitApp()
+}
+emailx := Trim(inputEmail.Value)
+
+; Prompt user for iterations
+inputLim := InputBox("Number of votes you want to make:", "Iteration Input", "w300 h130")
+if (inputLim.Result != "OK" || !IsInteger(inputLim.Value)) {
+    MsgBox("Execution cancelled or invalid integer limit.", "Exit", 48)
+    ExitApp()
+}
+lim := Integer(inputLim.Value)
+
+gg := Integer(bkm) + 1
+
+; --- Main Loop System ---
+Loop {
+    try {
+        while (gg < lim) {
+            try {
+                Sleep(5000)
+
+                url := "https://www.wnba.com/allstar/vote?pid=1643425"
+
+                ; Type url
+                A_Clipboard := url
+                Sleep(300)
+
+                ; Click url
+                Click(305, 95)
+                Sleep(500)
+
+                ; Standard paste shortcut (Ctrl+V)
+                Send("^v")
+
+                ; Press ENTER
+                Send("{Enter}")
+                Sleep(2000)
+
+                ; Click page
+                Click(628, 560)
+                Sleep(1000)
+
+                ; Scroll down
+                Send("{PgDn}")
+                Sleep(1000)
+
+                ; Click sign in
+                Click(1201, 582)
+                Sleep(3000)
+
+                emaily := emailx . gg . "@gmail.com"
+
+                ; Type email
+                A_Clipboard := emaily
+                Sleep(300)
+
+                Click(573, 601)
+                Sleep(500)
+
+                Send("^v")
+                Sleep(500)
+
+                ; Press ENTER
+                Send("{Enter}")
+
+                pwd := "dybtif-vuBvab-4faxgu"
+
+                ; Type password
+                A_Clipboard := pwd
+                Sleep(2000)
+
+                Click(560, 590)
+                Sleep(500)
+
+                Send("^v")
+
+                ; Type password2
+                A_Clipboard := pwd
+                Sleep(300)
+
+                Click(549, 720)
+                Sleep(500)
+
+                Send("^v")
+                Sleep(500)
+
+                ; Scroll down
+                Send("{PgDn}")
+                Sleep(500)
+
+                yrd := "1996"
+
+                ; Type year
+                A_Clipboard := yrd
+                Sleep(300)
+
+                Click(755, 326)
+                Sleep(500)
+
+                Send("^v")
+                Sleep(500)
+
+                ; Press ENTER
+                Send("{Enter}")
+                Sleep(500)
+
+                ; Click agree
+                Click(528, 435)
+                Sleep(500)
+
+                ; Click create account
+                Click(709, 578)
+                Sleep(7000)
+
+                ; Click agree 2
+                Click(499, 498)
+                Sleep(1500)
+
+                ; Click submit
+                Click(715, 591)
+                Sleep(5000)
+
+                ; Click account
+                Click(1394, 148)
+                Sleep(500)
+
+                ; Click logout
+                Click(1260, 280)
+
+                ; Visual notification tracking current progress
+                ToolTip("Total Number of votes: " gg)
+                SetTimer(() => ToolTip(), -3000)
+
+                gg += 1
+
+            } catch Error as e {
+                ; Inner try-catch error handler
+                ToolTip("Inner Error caught: " e.Message)
+                SetTimer(() => ToolTip(), -3000)
+                break ; Break out of inner while loop
+            }
+        }
+    } catch Error as q {
+        ; Outer try-catch error handler
+        if (gg < lim) {
+            gg += 1
+            continue ; Re-run outer loop block
+        } else {
+            break ; Final termination break
+        }
+    }
+    
+    ; Break the infinite outer loop if loop index hits the limit criteria
+    if (gg >= lim) {
+        break
+    }
+}
+
+; --- Final display at the very end ---
+MsgBox("Final Total Votes: " gg, "Finished Successfully", 64)
+ExitApp()
+
+; Emergency Kill Switch: Press 'Escape' key on your keyboard to instantly stop the script
+Esc:: {
+    MsgBox("Script aborted by user.", "Stopped", 48)
+    ExitApp()
+}
